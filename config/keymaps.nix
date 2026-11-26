@@ -438,6 +438,19 @@
         desc = "Reload Cargo workspace";
       };
     }
+    {
+      key = "<leader>ri";
+      action.__raw = ''
+        function()
+          local enabled = vim.lsp.inlay_hint.is_enabled({ bufnr = 0 })
+          vim.lsp.inlay_hint.enable(not enabled, { bufnr = 0 })
+        end
+      '';
+      mode = ["n"];
+      options = {
+        desc = "Toggle inlay type hints";
+      };
+    }
     # Claude Code
     {
       key = "<leader>cc";
