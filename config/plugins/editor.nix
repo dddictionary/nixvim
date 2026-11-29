@@ -142,6 +142,29 @@
           close = true;
           pair = "{}";
         };
+        # autoclose deep-merges these with its defaults, so quotes have to be
+        # explicitly turned off (otherwise typing "don't" inserts an extra ').
+        "\"" = {
+          escape = false;
+          close = false;
+          pair = "\"\"";
+        };
+        "'" = {
+          escape = false;
+          close = false;
+          pair = "''";
+        };
+        "`" = {
+          escape = false;
+          close = false;
+          pair = "``";
+        };
+      };
+      settings.options = {
+        # don't auto-pair when the cursor sits right before a word/bracket,
+        # e.g. typing ( in front of existing text
+        disable_when_touch = true;
+        disabled_filetypes = [ "text" "markdown" "gitcommit" ];
       };
     };
 
